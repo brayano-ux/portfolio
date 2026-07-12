@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faFolderOpen,
@@ -8,6 +9,7 @@ import {
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import SectionHeading from "./SectionHeading";
 import { projects } from "@/data/portfolio";
+import { hasValidLink, resolveImagePath } from "@/lib/links";
 import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 
 type ProjectThumbProps = {
@@ -17,17 +19,18 @@ type ProjectThumbProps = {
   ratio?: string;
 };
 
+function ProjectThumb({ src, alt, fallbackIcon, ratio = "aspect-[16/9]" }: ProjectThumbProps) {
+  const imageSrc = resolveImagePath(src);
 
-function ProjectThumb({ src, alt, fallbackIcon, ratio = "aspect-[16/9]" }:ProjectThumbProps) {
   return (
     <div className={`relative w-full ${ratio} overflow-hidden`}>
-      {src ? (
-        <img
-          src={src}
+      {imageSrc ? (
+        <Image
+          src={imageSrc}
           alt={alt}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--accent-violet)]/15 via-[var(--accent-cyan)]/10 to-transparent">
@@ -76,23 +79,25 @@ export default function Projects() {
                     Projet phare
                   </span>
                   <div className="flex gap-2">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-[var(--text-muted)] transition-colors hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
-                      aria-label="GitHub"
-                    >
-                      <FontAwesomeIcon icon={faGithub} />
-                    </a>
-
-                    {project.demo && (
+                    {hasValidLink(project.github) && (
                       <a
-                        href={project.demo}
+                        href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-[var(--text-muted)] transition-colors hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
-                        aria-label="Démo live"
+                        aria-label={`Code source de ${project.title} sur GitHub`}
+                      >
+                        <FontAwesomeIcon icon={faGithub} />
+                      </a>
+                    )}
+
+                    {hasValidLink(project.demo) && (
+                      <a
+                        href={project.demo!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-[var(--text-muted)] transition-colors hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
+                        aria-label={`Démo live de ${project.title}`}
                       >
                         <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
                       </a>
@@ -134,22 +139,24 @@ export default function Projects() {
                 <div className="mb-3 flex items-start justify-between gap-3">
                   <h3 className="font-bold">{project.title}</h3>
                   <div className="flex shrink-0 gap-2">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[var(--text-muted)] hover:text-[var(--accent-cyan)]"
-                      aria-label="GitHub"
-                    >
-                      <FontAwesomeIcon icon={faGithub} />
-                    </a>
-                    {project.demo && (
+                    {hasValidLink(project.github) && (
                       <a
-                        href={project.demo}
+                        href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-[var(--text-muted)] hover:text-[var(--accent-cyan)]"
-                        aria-label="Démo"
+                        aria-label={`Code source de ${project.title} sur GitHub`}
+                      >
+                        <FontAwesomeIcon icon={faGithub} />
+                      </a>
+                    )}
+                    {hasValidLink(project.demo) && (
+                      <a
+                        href={project.demo!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[var(--text-muted)] hover:text-[var(--accent-cyan)]"
+                        aria-label={`Démo live de ${project.title}`}
                       >
                         <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
                       </a>

@@ -4,25 +4,39 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
+import Testimonials from "@/components/Testimonials";
 import Journey from "@/components/Journey";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import Apresfooter from "@/components/Apresfooter";
+import Reveal from "@/components/Reveal";
+
 export default function Home() {
   return (
     <>
       <Background />
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Journey />
-        <Contact />
+        <Reveal>
+          <About />
+        </Reveal>
+        <Reveal>
+          <Skills />
+        </Reveal>
+        <Reveal>
+          <Projects />
+        </Reveal>
+        <Testimonials />
+        <Reveal>
+          <Journey />
+        </Reveal>
+        <Reveal>
+          <Contact />
+        </Reveal>
       </main>
-      <Footer />
-      {/* <Apresfooter /> */}
+      <Reveal>
+        <Footer />
+      </Reveal>
     </>
   );
 }

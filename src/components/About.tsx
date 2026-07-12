@@ -19,7 +19,7 @@ export default function About() {
           icon={faUser}
           label="À propos"
           title="La motivation, mon superpouvoir"
-          subtitle="À 20 ans, l'expérience s'apprend. La détermination, elle, se choisit."
+          subtitle="L'expérience s'apprend. La détermination, elle, se choisit."
         />
 
         <div className="grid gap-10 lg:grid-cols-5">

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030306"/>
+      <stop offset="100%" stop-color="#12121f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="60" y="60" width="1080" height="510" rx="24" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+  <text x="100" y="280" fill="url(#accent)" font-family="system-ui, sans-serif" font-size="88" font-weight="800">Brayano</text>
+  <text x="100" y="360" fill="#f4f4f8" font-family="system-ui, sans-serif" font-size="42" font-weight="600">Développeur Full-Stack</text>
+  <text x="100" y="430" fill="#9494a8" font-family="system-ui, sans-serif" font-size="28">Construire l'avenir, ligne par ligne.</text>
+</svg>

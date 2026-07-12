@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faHeart, faCode } from "@fortawesome/free-solid-svg-icons";
+import { faCode } from "@fortawesome/free-solid-svg-icons";
 import { profile } from "@/data/portfolio";
 
 export default function Footer() {
@@ -14,7 +14,7 @@ export default function Footer() {
         </p>
         <p className="flex items-center gap-1.5 text-sm text-[var(--text-muted)]">
           Construit avec perseverance  
-          et beaucoup de café — à {profile.age} ans.
+          et beaucoup de café .
         </p>
       </div>
     </footer>

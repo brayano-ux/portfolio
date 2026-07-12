@@ -22,7 +22,7 @@ export default function Journey() {
           icon={faRoute}
           label="Parcours"
           title="Mon histoire en code"
-          subtitle="20 ans sur Terre. Quelques années à transformer des idées en logiciels."
+          subtitle=" Quelques années à transformer des idées en logiciels."
         />
 
         <div className="relative">

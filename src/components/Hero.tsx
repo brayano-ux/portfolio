@@ -3,24 +3,31 @@ import {
   faArrowDown,
   faDownload,
   faRocket,
-  faWandSparkles,
+  faEnvelope,
 } from "@fortawesome/free-solid-svg-icons";
-import { profile, stats, socials } from "@/data/portfolio";
 import {
   faGithub,
   faLinkedin,
-  faTwitter,
+  faWhatsapp,
 } from "@fortawesome/free-brands-svg-icons";
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 
-const socialIcons = {
+import { profile, stats, socials } from "@/data/portfolio";
+import { hasValidLink } from "@/lib/links";
+
+const socialIcons: Record<
+  "github" | "linkedin" | "whatsapp" | "envelope",
+  IconDefinition
+> = {
   github: faGithub,
   linkedin: faLinkedin,
-  twitter: faTwitter,
+  whatsapp: faWhatsapp,
   envelope: faEnvelope,
 };
 
 export default function Hero() {
+  const activeSocials = socials.filter((social) => hasValidLink(social.url));
+
   return (
     <section
       id="accueil"
@@ -39,7 +46,6 @@ export default function Hero() {
         </h1>
 
         <p className="animate-fade-up animate-delay-2 mt-6 max-w-2xl text-xl text-[var(--text-muted)] sm:text-2xl">
-          <span className="font-semibold text-white">{profile.age} ans</span> —{" "}
           {profile.role}. {profile.tagline}
         </p>
 
@@ -51,13 +57,17 @@ export default function Hero() {
             <FontAwesomeIcon icon={faRocket} />
             Voir mes projets
           </a>
-          <a
-            href={profile.cvUrl}
-            className="glass inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-semibold transition-colors hover:border-[var(--accent-cyan)]/50"
-          >
-            <FontAwesomeIcon icon={faDownload} />
-            Télécharger mon CV
-          </a>
+
+          {hasValidLink(profile.cvUrl) && (
+            <a
+              href={profile.cvUrl}
+              download
+              className="glass inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-semibold transition-colors hover:border-[var(--accent-cyan)]/50"
+            >
+              <FontAwesomeIcon icon={faDownload} />
+              Télécharger mon CV
+            </a>
+          )}
         </div>
 
         <div className="animate-fade-up animate-delay-4 mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -66,32 +76,36 @@ export default function Hero() {
               key={stat.label}
               className="glass glow-ring rounded-2xl p-5 text-center transition-transform hover:-translate-y-1"
             >
-              <div className="text-3xl font-extrabold  sm:text-4xl">
+              <div className="text-3xl font-extrabold sm:text-4xl">
                 {stat.value}
                 {stat.suffix}
               </div>
-              <div className="mt-1 text-sm text-[var(--text-muted)]">{stat.label}</div>
+              <div className="mt-1 text-sm text-[var(--text-muted)]">
+                {stat.label}
+              </div>
             </div>
           ))}
         </div>
 
-        <div className="animate-fade-up animate-delay-4 mt-12 flex gap-4">
-          {socials.map((social) => (
-            <a
-              key={social.name}
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass flex h-12 w-12 items-center justify-center rounded-xl text-[var(--text-muted)] transition-all hover:scale-110 hover:text-[var(--accent-cyan)]"
-              aria-label={social.name}
-            >
-              <FontAwesomeIcon
-                icon={socialIcons[social.icon]}
-                className="text-lg"
-              />
-            </a>
-          ))}
-        </div>
+        {activeSocials.length > 0 && (
+          <div className="animate-fade-up animate-delay-4 mt-12 flex gap-4">
+            {activeSocials.map((social) => (
+              <a
+                key={social.name}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass flex h-12 w-12 items-center justify-center rounded-xl text-[var(--text-muted)] transition-all hover:scale-110 hover:text-[var(--accent-cyan)]"
+                aria-label={social.name}
+              >
+                <FontAwesomeIcon
+                  icon={socialIcons[social.icon]}
+                  className="text-lg"
+                />
+              </a>
+            ))}
+          </div>
+        )}
       </div>
 
       <a
@@ -99,7 +113,10 @@ export default function Hero() {
         className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[var(--text-muted)] transition-colors hover:text-[var(--accent-cyan)]"
         aria-label="Défiler vers le bas"
       >
-        <FontAwesomeIcon icon={faArrowDown} className="animate-bounce text-xl" />
+        <FontAwesomeIcon
+          icon={faArrowDown}
+          className="animate-bounce text-xl"
+        />
       </a>
     </section>
   );
